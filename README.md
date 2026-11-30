@@ -1,6 +1,6 @@
 # Claude GPT
 
-Chat personnel en français, avec un accueil crème et terracotta, des modes **Chat** et **Work**, et un sélecteur de modèles dans la zone de saisie.
+Chat personnel en français, avec une interface claire et quelques accents terracotta, des modes **Chat** et **Work**, et un sélecteur de modèles dans la zone de saisie.
 
 ## Déployer sur Vercel
 

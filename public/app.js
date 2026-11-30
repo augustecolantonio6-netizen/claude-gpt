@@ -8,14 +8,14 @@ for (const placeholder of document.querySelectorAll("[data-i]")) placeholder.app
 
 const suggestions = {
   chat: [
-    ["Explorer une idée", "bulb", "violet", "Explique-moi un concept surprenant en mathématiques, avec un exemple simple."],
-    ["Rédiger un texte", "pen", "peach", "Aide-moi à rédiger un texte. Commence par me demander à qui il s’adresse et quel ton je veux lui donner."],
-    ["Écrire du code", "code", "blue", "Propose-moi trois idées de petits projets de code à réaliser en un week-end."]
+    ["Explorer une idée", "bulb", "Explique-moi un concept surprenant en mathématiques, avec un exemple simple."],
+    ["Rédiger un texte", "pen", "Aide-moi à rédiger un texte. Commence par me demander à qui il s’adresse et quel ton je veux lui donner."],
+    ["Écrire du code", "code", "Propose-moi trois idées de petits projets de code à réaliser en un week-end."]
   ],
   work: [
-    ["Planifier un projet", "work", "violet", "Aide-moi à découper mon projet en étapes concrètes. Commence par me demander mon objectif et le temps disponible."],
-    ["Préparer un plan", "pen", "peach", "Aide-moi à construire un plan de rédaction. Demande-moi d’abord le sujet et les consignes."],
-    ["Déboguer du code", "code", "blue", "Aide-moi à déboguer mon programme. Je vais te donner le code, l’erreur et le comportement attendu."]
+    ["Planifier un projet", "work", "Aide-moi à découper mon projet en étapes concrètes. Commence par me demander mon objectif et le temps disponible."],
+    ["Préparer un plan", "pen", "Aide-moi à construire un plan de rédaction. Demande-moi d’abord le sujet et les consignes."],
+    ["Déboguer du code", "code", "Aide-moi à déboguer mon programme. Je vais te donner le code, l’erreur et le comportement attendu."]
   ]
 };
 
@@ -127,10 +127,10 @@ function showHistory() {
 function renderSuggestions() {
   const area = $("suggestions");
   area.replaceChildren();
-  for (const [title, symbol, tone, prompt] of suggestions[active.mode]) {
+  for (const [title, symbol, prompt] of suggestions[active.mode]) {
     const button = el("button", "suggestion");
     button.type = "button";
-    const badge = el("span", "suggest-icon tone-" + tone);
+    const badge = el("span", "suggest-icon");
     badge.append(icon(symbol));
     button.append(badge, el("span", "suggest-text", title));
     button.onclick = () => {
