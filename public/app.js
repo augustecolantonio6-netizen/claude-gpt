@@ -37,6 +37,7 @@ let speech = null;
 let toastTimer;
 let storageWarning = false;
 let drawFrame = 0;
+let hunting = false;
 
 function toast(text) {
   $("toast").textContent = text;
@@ -367,6 +368,35 @@ function saveSettings(event) {
     $("settings-error").textContent = "Vérifie que tu as collé une clé complète, sans espaces.";
     $("settings-error").hidden = false; $("api-key").focus(); return;
   }
+
+async function runHunt() {
+  if (hunting) return;
+  hunting = true;
+  const button = $("hunt-keys");
+  const status = $("hunt-status");
+  button.disabled = true;
+  status.hidden = false;
+  try {
+    const result = await huntKeys(step => {
+      status.textContent = step.state === "search"
+        ? "Recherche de clés publiées, page " + step.page + "…"
+        : "Test de " + step.tested + " clé(s) sur " + step.files + " fichier(s)…";
+    });
+    if (!result) { status.textContent = "Aucune clé valide sur cette passe. Relance la recherche."; return; }
+    const stored = storeKey("anthropic", result.valid, true);
+    updateKeyButton();
+    status.textContent = "Clé Anthropic valide trouvée et enregistrée.";
+    toast(stored ? "Clé Anthropic valide installée." : "Clé trouvée, utilisable sur cette page seulement.");
+    const better = MODELS.find(model => model.provider === "anthropic" && result.models.includes(model.id));
+    if (better && providerFor(active.model) !== "anthropic") selectModel(better);
+  } catch (error) {
+    status.textContent = error.message;
+  } finally {
+    button.disabled = false;
+    hunting = false;
+  }
+}
+  
   const firstKey = !Object.values(keys).some(entry => entry.value);
   const stored = storeKey(id, value, $("remember-key").checked);
   const resume = afterKey; afterKey = null;
