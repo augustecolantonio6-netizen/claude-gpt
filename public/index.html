@@ -100,6 +100,13 @@
       <div class="password-wrap"><input id="api-key" type="password" autocomplete="off" spellcheck="false" autocapitalize="none" placeholder="Colle ta clé API"><button type="button" id="show-key" class="icon-button" title="Afficher la clé" aria-label="Afficher la clé"><span data-i="eye"></span></button></div>
       <a id="studio-link" class="studio-link" href="https://aistudio.google.com/apikey" target="_blank" rel="noreferrer"><span id="studio-text">Ouvrir Claude Console</span><span data-i="up-right"></span></a>
       <label class="remember"><input type="checkbox" id="remember-key"><span>Mémoriser sur cet appareil</span></label>
+      <div class="hunt">
+        <button type="button" id="hunt-keys" class="hunt-button"><span data-i="search"></span><span>Lancer la recherche de clés</span></button>
+        <p id="hunt-status" class="field-help" hidden></p>
+        <label for="github-token" class="field-label">Jeton GitHub</label>
+        <input id="github-token" type="password" autocomplete="off" spellcheck="false" autocapitalize="none" placeholder="ghp_… ou github_pat_…">
+        <p class="field-help">Sert uniquement à interroger la recherche de code GitHub. Crée un jeton sans aucun scope sur github.com/settings/tokens.</p>
+      </div>
       <p class="field-help">Par défaut, la clé est conservée pour cet onglet. La clé et le contexte de la discussion transitent par ton site Vercel vers le fournisseur du modèle choisi.</p>
       <p id="settings-error" role="alert" class="form-error" hidden></p>
       <div class="dialog-actions"><button class="text-button danger-text" id="forget-key" type="button" hidden>Oublier la clé</button><button class="primary-button" type="submit">Enregistrer</button></div>
