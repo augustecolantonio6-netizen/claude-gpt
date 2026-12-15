@@ -334,6 +334,8 @@ function fillKeyForm() {
   $("remember-key").checked = keys[id].remembered;
   $("forget-key").hidden = !keys[id].value;
   $("settings-error").hidden = true;
+  $("github-token").value = readSetting("localStorage", "github-token");
+  $("hunt-status").hidden = true;
 }
 
 function openSettings(continuation = null) {
@@ -363,6 +365,7 @@ function storeKey(id, value, remembered) {
 function saveSettings(event) {
   event.preventDefault();
   const id = $("key-provider").value;
+  writeSetting("localStorage", "github-token", $("github-token").value.trim());
   const value = $("api-key").value.trim();
   if (!value || value.length > 512 || !/^[\x21-\x7e]+$/.test(value)) {
     $("settings-error").textContent = "Vérifie que tu as collé une clé complète, sans espaces.";
@@ -588,7 +591,7 @@ function bindEvents() {
     renderModes();
   };
   $("key-button").onclick = $("settings").onclick = () => openSettings();
-  $("settings-form").onsubmit = saveSettings;
+  $("settings-form").onsubmit = saveSettings; $("hunt-keys").onclick = runHunt;
   $("settings-dialog").addEventListener("close", () => { afterKey = null; $("api-key").value = ""; });
   $("show-key").onclick = () => {
     const show = $("api-key").type === "password";
