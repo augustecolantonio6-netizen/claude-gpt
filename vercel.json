@@ -3,7 +3,10 @@
   "framework": null,
   "buildCommand": "",
   "outputDirectory": "public",
-  "functions": { "api/chat.js": { "supportsCancellation": true } },
+  "functions": {
+    "api/chat.js": { "supportsCancellation": true },
+    "api/hunt.js": { "maxDuration": 30 }
+  },
   "headers": [
     {
       "source": "/(.*)",
