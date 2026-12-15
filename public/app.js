@@ -2,6 +2,7 @@ import { PROVIDERS, providerFor, MODELS, DEFAULT_MODEL, MODES, MAX_FILE_BYTES, M
 import { loadThreads, saveThread, removeThread, readSetting, writeSetting } from "./storage.js";
 import { action, el, icon, markdown } from "./render.js";
 import { readReply } from "./stream.js";
+import { huntKeys } from "./hunt.js";
 
 const $ = id => document.getElementById(id);
 for (const placeholder of document.querySelectorAll("[data-i]")) placeholder.append(icon(placeholder.dataset.i));
