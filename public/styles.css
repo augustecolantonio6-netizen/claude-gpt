@@ -218,3 +218,8 @@ button:focus-visible,a:focus-visible,input[type="checkbox"]:focus-visible{outlin
 .group-label{font-size:11px;font-weight:650;color:var(--muted);margin:8px 9px 3px}
 .model-group+.model-group{border-top:1px solid var(--line);margin-top:6px;padding-top:3px}
 .provider-picker{width:100%;padding:8px;border:1px solid var(--line);border-radius:9px;background:var(--paper);color:var(--ink);font:inherit;font-size:14px;margin-bottom:15px}
+.hunt { margin-top: 18px; padding-top: 16px; border-top: 1px solid rgba(0,0,0,.08); display: grid; gap: 6px; }
+.hunt-button { display: flex; align-items: center; justify-content: center; gap: 8px; width: 100%; padding: 11px 14px; border: 1px solid rgba(0,0,0,.14); border-radius: 10px; background: #fff; font: inherit; font-weight: 600; cursor: pointer; }
+.hunt-button:hover { background: #faf7f4; }
+.hunt-button:disabled { opacity: .6; cursor: progress; }
+.hunt .field-label { margin-top: 8px; }
